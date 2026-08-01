@@ -1,0 +1,6 @@
+# config/
+# Spring @Configuration classes live here.
+# Populated in Phase 4. Will contain:
+#   - SecurityConfig.java       (Spring Security filter chain, CORS rules)
+#   - SwaggerConfig.java        (OpenAPI metadata — title, version, auth scheme)
+#   - AwsS3Config.java          (S3Client bean with region and credentials)

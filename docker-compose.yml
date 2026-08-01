@@ -1,0 +1,90 @@
+# ===========================================
+# CloudDrive — Local Development Environment
+# ===========================================
+#
+# PURPOSE: Starts a local MySQL 8.0 database for development.
+#
+# USAGE:
+#   Start:      docker compose up -d
+#   Stop:       docker compose stop
+#   Destroy:    docker compose down -v    (WARNING: deletes all data)
+#   Logs:       docker compose logs -f mysql
+#   MySQL CLI:  docker compose exec mysql mysql -u clouddrive_user -p clouddrive_db
+#
+# IMPORTANT: Spring Boot and React are NOT containerised here.
+# They run locally via:
+#   backend:  mvn spring-boot:run -Dspring-boot.run.profiles=dev
+#   frontend: npm run dev
+#
+# Full Docker containerisation (backend + frontend + MySQL together)
+# is done in Phase 7 — Docker & GitHub Actions.
+# ===========================================
+
+services:
+
+  # ─────────────────────────────────────────
+  # MySQL 8.0 Database
+  # ─────────────────────────────────────────
+  mysql:
+    image: mysql:8.0
+    container_name: clouddrive_mysql
+    restart: unless-stopped
+
+    environment:
+      # Root password — used only for administrative access
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpassword}
+
+      # Database created automatically on first start
+      MYSQL_DATABASE: clouddrive_db
+
+      # Application user (used by Spring Boot)
+      # Matches the DB_USERNAME and DB_PASSWORD in backend/.env
+      MYSQL_USER: ${DB_USERNAME:-clouddrive_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-clouddrive_pass}
+
+    ports:
+      # Maps container port 3306 to host port 3306.
+      # Spring Boot connects via localhost:3306.
+      # Format: "host_port:container_port"
+      - "3306:3306"
+
+    volumes:
+      # Named volume: persists MySQL data across container restarts.
+      # Without this, ALL data is lost every time the container stops.
+      - clouddrive_mysql_data:/var/lib/mysql
+
+    networks:
+      - clouddrive_network
+
+    healthcheck:
+      # Docker checks this command every 10 seconds.
+      # The container is "healthy" only when MySQL is ready to accept connections.
+      # Other services can declare depends_on: mysql: condition: service_healthy
+      # to wait for this before starting.
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "--password=${DB_ROOT_PASSWORD:-rootpassword}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+
+# ─────────────────────────────────────────
+# Volumes
+# Docker manages this volume on your host machine.
+# Data survives container restarts and `docker-compose down`.
+# Data is DELETED with `docker-compose down -v`.
+# ─────────────────────────────────────────
+volumes:
+  clouddrive_mysql_data:
+    driver: local
+
+
+# ─────────────────────────────────────────
+# Networks
+# A private network so containers can communicate using service names.
+# In Phase 7, backend and frontend containers will join this network
+# and communicate with MySQL using the hostname "mysql" (not localhost).
+# ─────────────────────────────────────────
+networks:
+  clouddrive_network:
+    driver: bridge

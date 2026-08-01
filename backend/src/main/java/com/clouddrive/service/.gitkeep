@@ -1,0 +1,10 @@
+# service/
+# @Service classes live here — all business logic.
+# Populated in Phase 4. Will contain:
+#   - AuthService.java          (register, login, JWT generation)
+#   - FileService.java          (upload to S3, download, delete, rename, move)
+#   - FolderService.java        (create, rename, delete, nesting depth check)
+#   - ShareService.java         (generate tokens, validate expiry)
+#   - TrashService.java         (soft delete, restore, permanent delete)
+#   - StorageService.java       (calculate usage per user)
+#   - ActivityService.java      (log and retrieve user actions)

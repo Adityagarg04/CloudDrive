@@ -1,0 +1,13 @@
+# components/
+# Reusable UI components live here — NOT page-level, NOT API-level.
+# A component is self-contained: it takes props, renders UI, emits events.
+#
+# Populated in Phase 5. Will contain:
+#   common/
+#     Button.jsx, Modal.jsx, Spinner.jsx, Badge.jsx, Tooltip.jsx
+#   layout/
+#     Sidebar.jsx, Navbar.jsx, BreadCrumb.jsx
+#   files/
+#     FileCard.jsx, FileGrid.jsx, FileListItem.jsx, FileUploadZone.jsx
+#   folders/
+#     FolderCard.jsx, FolderBreadcrumb.jsx

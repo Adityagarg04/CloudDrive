@@ -1,0 +1,11 @@
+# exception/
+# Custom exception classes and the global exception handler live here.
+# Populated in Phase 4 (Adjustment #7: security best practices from Day 1).
+# Will contain:
+#   - ResourceNotFoundException.java   (thrown when a file/folder is not found)
+#   - UnauthorizedException.java       (thrown when JWT is missing or invalid)
+#   - StorageQuotaExceededException.java
+#   - InvalidFileTypeException.java    (thrown when file type is not allowed)
+#   - DuplicateResourceException.java  (e.g., email already registered)
+#   - GlobalExceptionHandler.java      (@RestControllerAdvice — catches ALL
+#                                       exceptions and returns consistent JSON errors)

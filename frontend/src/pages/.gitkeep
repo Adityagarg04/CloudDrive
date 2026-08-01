@@ -1,0 +1,12 @@
+# pages/
+# Route-level page components live here.
+# Each file maps to one URL route in App.jsx.
+#
+# Populated in Phase 5. Will contain:
+#   LoginPage.jsx       → /login
+#   RegisterPage.jsx    → /register
+#   DashboardPage.jsx   → / (root, requires auth)
+#   FolderPage.jsx      → /folder/:id
+#   TrashPage.jsx       → /trash
+#   StarredPage.jsx     → /starred
+#   SharedFilePage.jsx  → /share/:token (public, no auth)

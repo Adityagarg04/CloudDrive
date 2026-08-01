@@ -1,0 +1,6 @@
+# util/
+# Stateless helper/utility classes live here.
+# Populated as needed in Phase 4. Will contain:
+#   - FileUtils.java            (extract file extension, validate MIME type,
+#                                generate unique S3 key from filename)
+#   - DateUtils.java            (format dates for API responses)

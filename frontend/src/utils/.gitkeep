@@ -1,0 +1,9 @@
+# utils/
+# Pure helper functions live here — no React, no state, no side effects.
+# These are plain JavaScript utility functions used across the app.
+#
+# Populated in Phase 5. Will contain:
+#   formatFileSize.js   → Converts bytes to "2.5 MB", "340 KB", etc.
+#   formatDate.js       → Formats ISO dates to "Jul 25, 2026" or "2 hours ago"
+#   fileTypeHelpers.js  → Returns icon name or color based on MIME type
+#   validators.js       → Client-side form validation functions

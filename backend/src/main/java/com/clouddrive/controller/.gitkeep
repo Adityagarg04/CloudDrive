@@ -1,0 +1,10 @@
+# controller/
+# @RestController classes live here.
+# Populated in Phase 4. Will contain:
+#   - AuthController.java       (POST /auth/register, POST /auth/login)
+#   - FileController.java       (upload, download, delete, rename, move)
+#   - FolderController.java     (create, rename, delete folders)
+#   - ShareController.java      (generate and revoke share links)
+#   - TrashController.java      (list, restore, permanently delete)
+#   - StorageController.java    (GET /storage/usage)
+#   - ActivityController.java   (GET /activity)

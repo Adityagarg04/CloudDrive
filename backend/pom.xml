@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        Spring Boot Parent POM
+        ======================
+        This is the most important line in the file.
+        It inherits version management for all Spring dependencies.
+        You do NOT need to specify versions for spring-boot-starter-* dependencies
+        because the parent already defines compatible versions for each Spring Boot release.
+        This prevents "dependency hell" — version conflicts between libraries.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.4</version>
+        <relativePath/>
+    </parent>
+
+    <!-- ==========================================
+         Project Coordinates
+         These uniquely identify this project in the Maven ecosystem.
+         groupId  = your organisation / package namespace
+         artifactId = the name of this specific module
+         version  = current version (SNAPSHOT = not yet released)
+         ========================================== -->
+    <groupId>com.clouddrive</groupId>
+    <artifactId>clouddrive-backend</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <name>CloudDrive Backend</name>
+    <description>CloudDrive - Secure Cloud File Storage Platform | Spring Boot REST API</description>
+
+    <!-- ==========================================
+         Version Properties
+         Define all third-party (non-Spring) library versions here.
+         Centralised versioning — upgrade once, applies everywhere.
+         ========================================== -->
+    <properties>
+        <java.version>21</java.version>
+        <jjwt.version>0.12.5</jjwt.version>
+        <springdoc.version>2.5.0</springdoc.version>
+        <aws.sdk.version>2.25.40</aws.sdk.version>
+    </properties>
+
+    <!-- ==========================================
+         Dependency Management (BOM - Bill of Materials)
+         The AWS SDK v2 BOM manages versions for ALL AWS SDK modules.
+         Any <dependency> on an AWS SDK artifact below does NOT need a <version>.
+         The BOM ensures all AWS SDK modules are compatible with each other.
+         ========================================== -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>software.amazon.awssdk</groupId>
+                <artifactId>bom</artifactId>
+                <version>${aws.sdk.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+
+        <!-- ==========================================
+             SPRING BOOT STARTERS
+             Each "starter" is a curated set of dependencies for a feature.
+             spring-boot-starter-web pulls in: Spring MVC, Embedded Tomcat,
+             Jackson (JSON serialiser), and their transitive dependencies.
+             ========================================== -->
+
+        <!--
+            Web Starter
+            Provides: Spring MVC + Embedded Tomcat server + Jackson JSON
+            Used for: @RestController, @GetMapping, @PostMapping, ResponseEntity
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!--
+            Security Starter
+            Provides: Spring Security framework
+            Used for: JWT filter, password encoding, authorization rules
+            Note: Once added, ALL endpoints are secured by default.
+            We will configure this properly in Phase 4.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
+        <!--
+            Data JPA Starter
+            Provides: Hibernate ORM + Spring Data JPA
+            Used for: @Entity, @Repository, automatic query generation
+            This is what maps Java classes to database tables.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!--
+            Validation Starter
+            Provides: Hibernate Validator (Bean Validation implementation)
+            Used for: @NotBlank, @Email, @Size, @Valid annotations on DTOs
+            This enforces security requirement: "Validate all incoming requests"
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- ==========================================
+             DATABASE
+             ========================================== -->
+
+        <!--
+            MySQL JDBC Driver
+            scope=runtime means: needed at runtime, not at compile time.
+            Spring Data JPA uses the JDBC API (compile-time) and this driver
+            at runtime to actually connect to MySQL.
+        -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- ==========================================
+             JWT AUTHENTICATION
+             JJWT is split into 3 artifacts:
+             - jjwt-api    : compile-time interfaces (what we code against)
+             - jjwt-impl   : runtime implementation (hidden from our code)
+             - jjwt-jackson : JSON serialization for JWT claims via Jackson
+             This separation follows the Dependency Inversion Principle (SOLID).
+             ========================================== -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>${jjwt.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>${jjwt.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>${jjwt.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- ==========================================
+             AWS SDK v2
+             Version is managed by the BOM above — no <version> needed here.
+             ========================================== -->
+
+        <!--
+            S3 Client
+            Used for: Upload, download, delete, and generate pre-signed URLs for files
+        -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>s3</artifactId>
+        </dependency>
+
+        <!--
+            STS (Security Token Service)
+            Used for: IAM Role-based authentication on EC2 (no hardcoded keys in production)
+        -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>sts</artifactId>
+        </dependency>
+
+        <!-- ==========================================
+             UTILITIES
+             ========================================== -->
+
+        <!--
+            Lombok
+            Generates boilerplate code at compile time via annotations:
+            @Data = getters + setters + toString + equals + hashCode
+            @Builder = builder pattern
+            @Slf4j = injects a logger field
+            optional=true means it is NOT included in the final JAR
+            (it's a compile-time tool, not a runtime dependency)
+        -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!--
+            Springdoc OpenAPI (Swagger UI)
+            Automatically generates interactive API documentation from your
+            @RestController classes. Accessible at /swagger-ui.html when running.
+            Adjustment #4: Included per approved Phase 1 adjustments.
+        -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>${springdoc.version}</version>
+        </dependency>
+
+        <!-- ==========================================
+             DEVELOPMENT TOOLS
+             ========================================== -->
+
+        <!--
+            Spring Boot DevTools
+            Provides: Automatic application restart when classes change,
+            LiveReload browser refresh, and relaxed caching in development.
+            optional=true + scope=runtime ensures it is NEVER included in production JAR.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <scope>runtime</scope>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- ==========================================
+             TESTING
+             scope=test means these are only on the classpath during mvn test.
+             They are NOT included in the final production JAR.
+             ========================================== -->
+
+        <!--
+            Spring Boot Test Starter
+            Provides: JUnit 5, Mockito, AssertJ, MockMvc, @SpringBootTest
+            This is all you need for unit and integration tests.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!--
+            Spring Security Test
+            Provides: @WithMockUser, SecurityMockMvcRequestPostProcessors
+            Used for testing secured endpoints without a real JWT.
+        -->
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!--
+            H2 In-Memory Database
+            Used ONLY in tests (application-test.properties points to H2).
+            Tests never touch the real MySQL database.
+            This makes tests fast, isolated, and runnable in CI without a DB.
+        -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!--
+            Flyway — Database Migration Tool (Phase 3+)
+            =============================================
+            Flyway tracks schema changes through versioned SQL scripts stored in
+            src/main/resources/db/migration/.
+
+            On startup, Flyway:
+              1. Reads the flyway_schema_history table (creates it on first run)
+              2. Compares applied migrations to the scripts on disk
+              3. Runs any new scripts IN ORDER (V1, V2, V3…)
+
+            Think of Flyway as "Git for your database schema".
+
+            No version needed — Spring Boot BOM (spring-boot-starter-parent)
+            manages a compatible Flyway version automatically.
+
+            Activated by: spring.flyway.enabled=true (set per profile)
+        -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+        </dependency>
+
+        <!--
+            Flyway MySQL support module.
+            Required separately from flyway-core in Flyway 10+ for MySQL-specific SQL parsing.
+            Without this, Flyway throws: "No database found to handle..."
+        -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-mysql</artifactId>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!--
+                Spring Boot Maven Plugin
+                This plugin does two important things:
+                1. Packages the application as an executable "fat JAR"
+                   (includes all dependencies inside a single .jar file)
+                2. Provides the `mvn spring-boot:run` goal for running locally
+            -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <!--
+                        Exclude Lombok from the packaged JAR.
+                        Lombok's job ends at compile time — it generates source code.
+                        At runtime, only the generated bytecode exists. No Lombok needed.
+                    -->
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

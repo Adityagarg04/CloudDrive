@@ -1,0 +1,50 @@
+/*
+ * CloudDrive Global Styles
+ * ========================
+ *
+ * These three @tailwind directives are REQUIRED for Tailwind to work.
+ * They are NOT regular CSS — PostCSS + Tailwind process them during build.
+ *
+ * @tailwind base
+ *   Injects Tailwind's "Preflight" — a set of opinionated CSS resets
+ *   based on modern-normalize. Removes browser inconsistencies
+ *   (margins, paddings, default styles) so you start from a clean slate.
+ *
+ * @tailwind components
+ *   Injects any CSS defined in the `components` layer using @layer components.
+ *   Reserved for reusable CSS component classes (e.g., .btn-primary).
+ *   We use this sparingly since Tailwind's utility-first approach is preferred.
+ *
+ * @tailwind utilities
+ *   Injects all Tailwind utility classes (flex, p-4, text-blue-500, etc.)
+ *   This is the main Tailwind output.
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Base Layer Overrides
+ * Applied globally on top of Tailwind's reset.
+ */
+@layer base {
+  /* Use Inter font everywhere (defined in tailwind.config.js and loaded in index.html) */
+  body {
+    @apply font-sans antialiased;
+  }
+
+  /* Consistent focus ring for accessibility — visible when using keyboard navigation */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-surface-900;
+  }
+}
+
+/*
+ * Custom Component Classes
+ * Define reusable patterns here ONLY when you need them in many places
+ * and they have too many Tailwind classes to repeat.
+ * For Phase 5, common patterns like .btn-primary will be added here.
+ */
+@layer components {
+  /* Placeholder — component styles added in Phase 5 */
+}

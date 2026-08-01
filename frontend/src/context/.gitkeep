@@ -1,0 +1,10 @@
+# context/
+# React Context API providers live here.
+# Context allows sharing state across the entire component tree
+# without "prop drilling" (passing props through every level).
+#
+# Populated in Phase 5. Will contain:
+#   AuthContext.jsx     → Stores the current user, accessToken,
+#                         login(), logout() functions.
+#                         Wraps the entire app in App.jsx.
+#                         Any component can call useAuth() to access auth state.

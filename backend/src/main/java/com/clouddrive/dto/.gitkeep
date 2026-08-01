@@ -1,0 +1,18 @@
+# dto/
+# Data Transfer Objects (DTOs) live here.
+# DTOs are plain Java classes used for API input (requests) and output (responses).
+# We NEVER expose @Entity classes directly in API responses — that would leak
+# internal structure, cause circular serialisation, and couple the API to the DB schema.
+#
+# Populated in Phase 4. Will contain:
+#   request/
+#     - RegisterRequest.java    (name, email, password)
+#     - LoginRequest.java       (email, password)
+#     - CreateFolderRequest.java
+#     - RenameRequest.java
+#   response/
+#     - AuthResponse.java       (accessToken, user info)
+#     - FileResponse.java       (id, name, size, type, url, uploadedAt)
+#     - FolderResponse.java     (id, name, parentId, createdAt)
+#     - UserResponse.java       (id, name, email, storageUsed)
+#     - ShareLinkResponse.java  (token, expiresAt, downloadUrl)

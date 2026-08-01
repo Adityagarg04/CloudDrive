@@ -1,0 +1,8 @@
+# repository/
+# Spring Data JPA repository interfaces live here.
+# Populated in Phase 3 (alongside entities). Will contain:
+#   - UserRepository.java       (findByEmail, existsByEmail)
+#   - FileRepository.java       (findByUserAndFolder, findByIsDeletedTrue)
+#   - FolderRepository.java     (findByUserAndParent, countByParent)
+#   - SharedLinkRepository.java (findByToken, deleteByExpiresAtBefore)
+#   - ActivityLogRepository.java (findByUserOrderByCreatedAtDesc)

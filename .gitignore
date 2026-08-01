@@ -1,0 +1,149 @@
+# ===========================================
+# CloudDrive .gitignore
+# ===========================================
+# Rules are matched top-to-bottom.
+# A leading / anchors to the root of the repo.
+# A trailing / matches only directories.
+# ! negates a rule (includes something that was excluded above).
+
+
+# ===========================================
+# SECRETS & ENVIRONMENT VARIABLES
+# CRITICAL: These files contain credentials and must NEVER be committed.
+# ===========================================
+.env
+.env.local
+.env.development
+.env.development.local
+.env.production
+.env.production.local
+backend/.env
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.production.local
+
+
+# ===========================================
+# JAVA / MAVEN
+# ===========================================
+# Maven build output directory
+target/
+
+# Compiled class files
+*.class
+
+# Packaged application artifacts
+*.jar
+*.war
+*.ear
+*.nar
+
+# Maven wrapper JAR (but keep the wrapper scripts)
+.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+
+# Spring Boot dev-specific local overrides (if any)
+application-local.properties
+application-secret.properties
+
+
+# ===========================================
+# NODE.JS / REACT
+# ===========================================
+# Dependencies — always regenerated via npm install
+node_modules/
+frontend/node_modules/
+
+# npm debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Vite production build output
+dist/
+frontend/dist/
+
+# Vite cache
+.vite/
+frontend/.vite/
+
+
+# ===========================================
+# INTELLIJ IDEA
+# ===========================================
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+
+# ===========================================
+# ECLIPSE / STS (Spring Tool Suite)
+# ===========================================
+.classpath
+.project
+.settings/
+bin/
+.factorypath
+
+
+# ===========================================
+# VS CODE
+# ===========================================
+.vscode/
+# Allow sharing recommended extensions with team
+!.vscode/extensions.json
+
+
+# ===========================================
+# OPERATING SYSTEM
+# ===========================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+
+# ===========================================
+# AWS
+# ===========================================
+.aws/
+aws-credentials.json
+*.pem
+
+
+# ===========================================
+# DOCKER
+# ===========================================
+# Local Docker Compose overrides (personal dev tweaks)
+docker-compose.override.yml
+
+
+# ===========================================
+# LOGS
+# ===========================================
+*.log
+logs/
+spring.log
+
+
+# ===========================================
+# MISCELLANEOUS
+# ===========================================
+*.tmp
+*.bak
+*.swp
+*.swo
+.cache/

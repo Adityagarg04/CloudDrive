@@ -1,0 +1,11 @@
+# security/
+# Spring Security and JWT infrastructure live here.
+# Populated in Phase 4. Will contain:
+#   - JwtService.java           (generate, validate, extract claims from JWT)
+#   - JwtAuthenticationFilter.java
+#                               (OncePerRequestFilter — runs before every request,
+#                                reads Authorization header, validates token,
+#                                sets SecurityContext)
+#   - CustomUserDetailsService.java
+#                               (loads UserDetails from DB by email for Spring Security)
+#   - SecurityConstants.java    (public endpoints whitelist, token prefix constants)

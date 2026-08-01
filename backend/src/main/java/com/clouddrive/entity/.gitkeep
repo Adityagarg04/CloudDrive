@@ -1,0 +1,8 @@
+# entity/
+# JPA @Entity classes live here — they map directly to database tables.
+# Populated in Phase 3. Will contain:
+#   - User.java                 (users table)
+#   - File.java                 (files table — includes isDeleted, isStarred)
+#   - Folder.java               (folders table — self-referencing parent)
+#   - SharedLink.java           (shared_links table)
+#   - ActivityLog.java          (activity_logs table)

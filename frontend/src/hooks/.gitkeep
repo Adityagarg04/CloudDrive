@@ -1,0 +1,9 @@
+# hooks/
+# Custom React hooks live here.
+# A custom hook is a function starting with "use" that reuses stateful logic.
+#
+# Populated in Phase 5. Will contain:
+#   useAuth.js          → Returns the auth context (currentUser, login, logout)
+#   useFiles.js         → Fetches and manages the file list for a folder
+#   useUpload.js        → Handles file upload state and progress tracking
+#   useDebounce.js      → Debounces a value (used for search input)
