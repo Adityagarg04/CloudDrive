@@ -140,6 +140,21 @@ spring.log
 
 
 # ===========================================
+# STORAGE UPLOADS
+# ===========================================
+# These directories are created at runtime by LocalStorageService.
+# They contain real user-uploaded files and must NEVER be committed.
+#
+# uploads/      → dev uploads  (storage.root=./uploads in application-dev.properties)
+# test-uploads/ → test uploads (storage.root=./test-uploads in application-test.properties)
+#
+# When switching to S3StorageService in the future, these directories
+# will no longer be used, but the rules are harmless to keep.
+uploads/
+test-uploads/
+
+
+# ===========================================
 # MISCELLANEOUS
 # ===========================================
 *.tmp
