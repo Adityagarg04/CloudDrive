@@ -55,13 +55,21 @@ import lombok.Setter;
 public class User extends BaseEntity {
 
     /**
-     * The user's display name — shown in the UI.
+     * The user's first name — shown in the UI (e.g., "Welcome back, Aditya").
      *
-     * length = 100  → VARCHAR(100) in MySQL (not TEXT, avoids indexing issues)
-     * nullable = false → name is mandatory; we never store a nameless user
+     * Maps to the first_name column (renamed from name in V7 migration).
+     * length = 100 → VARCHAR(100); sufficient for all real-world first names.
      */
     @Column(nullable = false, length = 100)
-    private String name;
+    private String firstName;
+
+    /**
+     * The user's last name — used alongside firstName for full display.
+     *
+     * length = 100 → VARCHAR(100); matches first_name length.
+     */
+    @Column(nullable = false, length = 100)
+    private String lastName;
 
     /**
      * The user's email address — used as the login identifier.
